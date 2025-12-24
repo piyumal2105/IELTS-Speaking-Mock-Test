@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Speaking Mock Test 02 – Band 7+</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.app {
+    background: #ffffff;
+    width: 100%;
+    max-width: 700px;
+    padding: 35px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.app::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+}
+
+h2 {
+    text-align: center;
+    color: #2d3748;
+    margin-bottom: 10px;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.examiner {
+    text-align: center;
+    font-weight: 600;
+    margin-bottom: 25px;
+    color: #667eea;
+    font-size: 16px;
+}
+
+.part {
+    font-weight: 700;
+    color: #667eea;
+    margin-bottom: 12px;
+    font-size: 18px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.timer {
+    text-align: center;
+    font-size: 32px;
+    color: #e53e3e;
+    margin-bottom: 20px;
+    font-weight: 700;
+    font-family: 'Courier New', monospace;
+    padding: 15px;
+    background: #fff5f5;
+    border-radius: 12px;
+    border: 2px solid #feb2b2;
+}
+
+.question {
+    font-size: 18px;
+    margin-bottom: 20px;
+    color: #2d3748;
+    line-height: 1.6;
+    padding: 20px;
+    background: #f7fafc;
+    border-radius: 12px;
+    border-left: 5px solid #667eea;
+    white-space: pre-line;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    padding: 15px;
+    resize: none;
+    font-size: 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    font-family: inherit;
+    transition: border-color 0.3s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.button-group {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    flex-wrap: wrap;
+}
+
+button {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: all 0.3s;
+    flex: 1;
+    min-width: 140px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.start-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    font-size: 18px;
+    padding: 15px 30px;
+}
+
+.next {
+    background: #667eea;
+    color: white;
+}
+
+.sample-btn {
+    background: #48bb78;
+    color: white;
+}
+
+.speak-btn {
+    background: #ed8936;
+    color: white;
+}
+
+.sample {
+    margin-top: 15px;
+    padding: 15px;
+    background: #f0fff4;
+    border-left: 4px solid #48bb78;
+    border-radius: 8px;
+    display: none;
+    color: #2d3748;
+    line-height: 1.6;
+}
+
+.welcome-screen {
+    text-align: center;
+}
+
+.welcome-screen h2 {
+    margin-bottom: 20px;
+}
+
+.welcome-info {
+    background: #f7fafc;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.welcome-info h3 {
+    color: #667eea;
+    margin-bottom: 15px;
+}
+
+.welcome-info ul {
+    list-style-position: inside;
+    color: #4a5568;
+    line-height: 2;
+}
+
+.test-screen {
+    display: none;
+}
+
+.speaking-indicator {
+    text-align: center;
+    color: #ed8936;
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 16px;
+    display: none;
+}
+
+.speaking-indicator.active {
+    display: block;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+    transition: width 0.3s;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+    <div class="welcome-screen" id="welcomeScreen">
+        <h2>🎓 IELTS Speaking Mock Test – 02</h2>
+        <div class="examiner">Examiner: Tharuka</div>
+        
+        <div class="welcome-info">
+            <h3>Test Structure:</h3>
+            <ul>
+                <li><strong>Part 1:</strong> Introduction (5 questions)</li>
+                <li><strong>Part 2:</strong> Cue Card (3 minutes)</li>
+                <li><strong>Part 3:</strong> Discussion (4 questions)</li>
+            </ul>
+        </div>
+
+        <div class="welcome-info">
+            <h3>Instructions:</h3>
+            <ul>
+                <li>Listen to each question carefully</li>
+                <li>Speak your answer aloud</li>
+                <li>Use the timer as guidance</li>
+                <li>View sample answers if needed</li>
+            </ul>
+        </div>
+
+        <button class="start-btn" onclick="startTest()">🎤 Start Mock Test</button>
+    </div>
+
+    <div class="test-screen" id="testScreen">
+        <h2>IELTS Speaking Mock Test – 02</h2>
+        <div class="examiner">Examiner: Tharuka</div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="part" id="part"></div>
+        <div class="speaking-indicator" id="speakingIndicator">🔊 Examiner is speaking...</div>
+        <div class="timer" id="timer">Time: 00:00</div>
+        <div class="question" id="question"></div>
+
+        <textarea placeholder="Chamodi, speak your answer (notes optional)..."></textarea>
+
+        <div class="button-group">
+            <button class="speak-btn" onclick="speakQuestion()">🔊 Repeat Question</button>
+            <button class="sample-btn" onclick="toggleSample()">📝 Sample Answer</button>
+            <button class="next" onclick="nextQuestion()">Next Question ➡️</button>
+        </div>
+
+        <div class="sample" id="sample"></div>
+    </div>
+</div>
+
+<audio id="alarm">
+  <source src="https://actions.google.com/sounds/v1/alarms/alarm_clock.ogg">
+</audio>
+
+<script>
+const exam = [
+/* PART 1 */
+{
+ part: "PART 1 – Introduction",
+ q: "Do you live in a house or an apartment?",
+ a: "I live in a house with my family, and it's a comfortable place for me.",
+ t: 35
+},
+{
+ part: "PART 1 – Introduction",
+ q: "What is your favourite time of the day?",
+ a: "My favourite time of the day is the morning because I feel fresh and motivated.",
+ t: 35
+},
+{
+ part: "PART 1 – Introduction",
+ q: "Do you like cooking?",
+ a: "Yes, I enjoy cooking occasionally, especially when I have free time.",
+ t: 40
+},
+{
+ part: "PART 1 – Introduction",
+ q: "How often do you use the internet?",
+ a: "I use the internet daily for studying, communication, and entertainment.",
+ t: 40
+},
+{
+ part: "PART 1 – Introduction",
+ q: "Do you prefer watching movies at home or at the cinema?",
+ a: "I prefer watching movies at home because it's more comfortable and convenient.",
+ t: 40
+},
+
+/* PART 2 */
+{
+ part: "PART 2 – Cue Card (1 min prep + 2 min talk)",
+ q: "Describe a person who has influenced you.\n\nYou should say:\n• Who the person is\n• How you know them\n• What influence they had on you\n\nExplain why this influence was important.",
+ a: "One person who has influenced me a lot is my teacher. I know this person from my school days. She motivated me to believe in myself and work hard. Her guidance helped me develop confidence and discipline, which still supports me today.",
+ t: 180
+},
+
+/* PART 3 */
+{
+ part: "PART 3 – Discussion",
+ q: "Why are role models important for young people?",
+ a: "Role models inspire young people and guide them to make positive life choices.",
+ t: 60
+},
+{
+ part: "PART 3 – Discussion",
+ q: "Do you think people are influenced more by family or friends?",
+ a: "In my opinion, family has a stronger influence because values are learned at home.",
+ t: 60
+},
+{
+ part: "PART 3 – Discussion",
+ q: "How has social media changed relationships?",
+ a: "Social media has made communication easier, but it has also reduced face-to-face interaction.",
+ t: 60
+},
+{
+ part: "PART 3 – Discussion",
+ q: "Should successful people help others succeed?",
+ a: "Yes, successful people should support others by sharing knowledge and opportunities.",
+ t: 60
+}
+];
+
+let index = 0;
+let timeLeft;
+let timer;
+let speech;
+
+function startTest() {
+    document.getElementById("welcomeScreen").style.display = "none";
+    document.getElementById("testScreen").style.display = "block";
+    
+    // Greet the candidate first
+    speakText("Good morning Chamodi. Welcome to your IELTS speaking test. Let's begin with part one.", function() {
+        loadQuestion();
+    });
+}
+
+function speakText(text, callback) {
+    if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        
+        speech = new SpeechSynthesisUtterance(text);
+        
+        const voices = window.speechSynthesis.getVoices();
+        const britishVoice = voices.find(voice => 
+            voice.lang === 'en-GB' || voice.lang === 'en-UK'
+        );
+        
+        if (britishVoice) {
+            speech.voice = britishVoice;
+        }
+        
+        speech.lang = 'en-GB';
+        speech.rate = 0.9;
+        speech.pitch = 1;
+        
+        const indicator = document.getElementById("speakingIndicator");
+        indicator.classList.add("active");
+        
+        speech.onend = function() {
+            indicator.classList.remove("active");
+            if (callback) callback();
+        };
+        
+        window.speechSynthesis.speak(speech);
+    } else {
+        alert("Sorry, your browser doesn't support text-to-speech.");
+        if (callback) callback();
+    }
+}
+
+function speakQuestion() {
+    speakText(exam[index].q);
+}
+
+function startTimer(seconds) {
+    clearInterval(timer);
+    timeLeft = seconds;
+    updateTimer();
+
+    timer = setInterval(() => {
+        timeLeft--;
+        updateTimer();
+
+        if (timeLeft <= 0) {
+            clearInterval(timer);
+            document.getElementById("alarm").play();
+            alert("Time is up. Please stop speaking.");
+        }
+    }, 1000);
+}
+
+function updateTimer() {
+    const m = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+    const s = String(timeLeft % 60).padStart(2, '0');
+    document.getElementById("timer").innerText = `Time: ${m}:${s}`;
+}
+
+function updateProgress() {
+    const progress = ((index + 1) / exam.length) * 100;
+    document.getElementById("progressFill").style.width = progress + "%";
+}
+
+function loadQuestion() {
+    document.getElementById("part").innerText = exam[index].part;
+    document.getElementById("question").innerText = exam[index].q;
+    document.getElementById("sample").innerText = exam[index].a;
+    document.getElementById("sample").style.display = "none";
+    updateProgress();
+    startTimer(exam[index].t);
+    
+    // Add transition phrases between parts
+    let intro = "";
+    if (index === 5) {
+        intro = "Now let's move on to part two. Here is your cue card. You have one minute to prepare and then up to two minutes to speak. ";
+    } else if (index === 6) {
+        intro = "Thank you. Now we'll discuss some more abstract questions related to this topic in part three. ";
+    }
+    
+    setTimeout(() => {
+        if (intro) {
+            speakText(intro, function() {
+                speakQuestion();
+            });
+        } else {
+            speakQuestion();
+        }
+    }, 500);
+}
+
+function nextQuestion() {
+    window.speechSynthesis.cancel();
+    
+    if (index < exam.length - 1) {
+        index++;
+        loadQuestion();
+    } else {
+        clearInterval(timer);
+        
+        // Final closing message
+        document.getElementById("timer").style.display = "none";
+        document.getElementById("question").innerText = "Test Complete";
+        
+        speakText("That's the end of the speaking test. Thank you very much for your time, Chamodi. You did very well. Good luck with your results.", function() {
+            setTimeout(() => {
+                alert("🎉 Mock test completed. Excellent effort, Chamodi!");
+                document.getElementById("testScreen").style.display = "none";
+                document.getElementById("welcomeScreen").style.display = "block";
+                document.getElementById("timer").style.display = "block";
+                index = 0;
+            }, 1000);
+        });
+    }
+}
+
+function toggleSample() {
+    const s = document.getElementById("sample");
+    s.style.display = s.style.display === "none" ? "block" : "none";
+}
+
+window.speechSynthesis.onvoiceschanged = function() {
+    window.speechSynthesis.getVoices();
+};
+</script>
+
+</body>
+</html>
